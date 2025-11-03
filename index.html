@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zion's PJs & Praise Birthday Party</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;600&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .invitation {
+            background: white;
+            max-width: 600px;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .invitation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5em;
+            color: #764ba2;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+        
+        .big-numbers {
+            font-size: 1.6em;
+            color: #ff8c00;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        
+        .big-numbers::after {
+            content: '';
+        }
+        
+        .emoji-stars {
+            font-size: 2em;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .tagline {
+            font-size: 1.1em;
+            color: #555;
+            font-style: italic;
+            margin: 15px 0;
+        }
+        
+        .main-message {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #2d3436;
+            box-shadow: 0 5px 15px rgba(253,203,110,0.3);
+        }
+        
+        .highlight {
+            font-weight: 600;
+            color: #d63031;
+            font-size: 1.2em;
+        }
+        
+        .details-section {
+            margin: 25px 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .detail-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .detail-content {
+            flex: 1;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #764ba2;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .detail-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .activities {
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8b0 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+        }
+        
+        .activities-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5em;
+            color: #2d3436;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .activity-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .activity-list li {
+            padding: 8px 0;
+            color: #2d3436;
+            font-size: 1.05em;
+            padding-left: 30px;
+            text-indent: -30px;
+        }
+        
+        .activity-list li::before {
+            content: '✨ ';
+            margin-right: 8px;
+        }
+        
+        .bring-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .bring-list li {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .bring-list li::before {
+            content: '• ';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .rsvp-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        
+        .rsvp-title {
+            font-weight: 600;
+            color: #d63031;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #764ba2;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .invitation {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation">
+        <div class="header">
+            <div class="emoji-stars">🌙✨ ⭐ ✨🌙</div>
+            <h1 class="title">Zion's PJs & Praise<br>Friendsgiving Party!<br>It's a <span class="big-numbers">6 ➔ 7</span> Event!</h1>
+            <div class="emoji-stars">🌙✨ ⭐ ✨🌙</div>
+        </div>
+        
+        <div class="main-message">
+            Join us for a cozy celebration full of gratitude, giggles, and God's blessings! We're gathering in our PJs to celebrate <span class="highlight">Zion's 7th Birthday</span> — and to give thanks for all the friends, fun, and love that fill our hearts! 💕
+        </div>
+        
+        <div class="details-section">
+            <div class="detail-item">
+                <div class="detail-icon">🧡</div>
+                <div class="detail-content">
+                    <div class="detail-label">When:</div>
+                    <div class="detail-text">
+                        🗓️ Sunday, November 23rd<br>
+                        🕓 11AM – 1PM
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-icon">📍</div>
+                <div class="detail-content">
+                    <div class="detail-label">Where:</div>
+                    <div class="detail-text">
+                        Urban Air - 808 Rt. 46, Parsippany
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="detail-icon">🎉</div>
+                <div class="detail-content">
+                    <div class="detail-label">What to Bring:</div>
+                    <ul class="bring-list">
+                        <li>Your coziest pajamas (no footed PJs, please - kids will need to wear provided socks)</li>
+                        <li>A thankful heart 💫</li>
+                        <li>And BIG ENERGY!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="activities">
+            <div class="activities-title">🍁 Fun Activities! 🍁</div>
+            <ul class="activity-list">
+                <li>Tough Turkey climbing wall 🦃</li>
+                <li>Knock the Stuffing Battle Beam ball pit 🥣</li>
+                <li>Whipped Potato Warrior rope course 🥔</li>
+                <li>The (cranberry) Saucy Sky Rider zip line 🥫</li>
+                <li>Lip-smacking Mac & Cheese Leap of Faith 🧀</li>
+                <li>Sweet Potato Spinning Bumper Cars 🏎️</li>
+                <li>Pizza, Birthday cupcakes & Ice cream (and a lil something for Mom & Dad, too) 🍕🧁🍦</li>
+                <li>And best of all… Playtime in our PJs!</li>
+                <li>We will close the party with a round of everyone sharing one thing that we are most thankful for as we get ready for the upcoming Thanksgiving Holiday. That'll surely bring out some unforgettable, sugar-laced responses! 🤣</li>
+            </ul>
+        </div>
+        
+        <div class="rsvp-section">
+            <div class="rsvp-title">RSVP</div>
+            <div class="detail-text">
+                Please let us know by Friday, Nov 14th<br><br>
+                📞 Miyoshi & Bill<br>
+                862.216.0169
+            </div>
+        </div>
+        
+        <div class="footer">
+            Can't wait to celebrate with you! 🎉💜
+        </div>
+    </div>
+</body>
+</html>
