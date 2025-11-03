@@ -1,0 +1,30 @@
+name: Publish site to gh-pages
+
+# Run on pushes to main (change 'main' to your branch if needed)
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # If you have a static build step (npm, hugo, jekyll), run it here.
+      # For a plain static site already in docs/, no build step is needed.
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: docs
+          # If you prefer to publish from repository root set publish_dir: ./ 
